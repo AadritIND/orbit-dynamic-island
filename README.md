@@ -13,7 +13,7 @@ Orbit is a top-centre desktop island for x64 Windows 10 and 11 with .NET Framewo
 - Hover over the pill or the top centre of the display for about a tenth of a second. Move away to close it. Pin it to keep it open.
 - **Ctrl + Alt + Space** opens and pins Orbit or closes it if the shortcut is available. The tray icon provides another way to open it or quit.
 - With Orbit focused, **Ctrl + 1 through 9** switches views and **Esc** collapses it. Click the up arrow to collapse without using the keyboard.
-- Click the gear or right-click the island to choose an accent, monitor, clock format, reduced motion, full-width edge trigger or hidden idle pill. In fullscreen, the hidden island requires a longer hover. The tray menu and Settings both have **Quit Orbit**.
+- Click the gear or right-click the island to choose an accent, monitor, clock format, drop-down delay, reduced motion, full-width edge trigger or hidden idle pill. The drop-down delay sets how long you hover at the top edge before Orbit opens: 0.1, 0.3, 0.6 or 1.0 seconds. In fullscreen, the hidden island requires a longer hover. The tray menu and Settings both have **Quit Orbit**.
 
 ## Dashboard
 
@@ -43,9 +43,9 @@ The Mac app lives in `macos` and is written in Swift with AppKit. It needs Xcode
 bash macos/build.sh
 ~~~
 
-The script compiles arm64 and x86_64, joins them into one universal binary, signs the app ad hoc, adds an icon and writes `Orbit-2.0.0-macos.zip` in the project folder. The same script runs in the `macOS build` GitHub Actions workflow on a macOS runner.
+The script compiles arm64 and x86_64, joins them into one universal binary, signs the app ad hoc, adds an icon and writes `Orbit-2.1.0-macos.zip` in the project folder. The same script runs in the `macOS build` GitHub Actions workflow on a macOS runner.
 
-The Mac version has the clock, the pointer-tracking eyes, the focus timer, tasks with a local store, a calculator and a now-playing card with a play/pause media key. Clipboard history, the file shelf and the system page are Windows only. Settings and tasks stay in `~/Library/Application Support/Orbit`. The app is unsigned, so right-click it and choose Open the first time.
+The Mac version has the clock, the pointer-tracking eyes, the focus timer, tasks with a local store, a calculator, a now-playing card with a play/pause media key and the drop-down delay setting in its Settings page. Clipboard history, the file shelf and the system page are Windows only. Settings and tasks stay in `~/Library/Application Support/Orbit`. The app is unsigned, so right-click it and choose Open the first time.
 
 ## Build and checks
 
