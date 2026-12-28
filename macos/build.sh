@@ -5,7 +5,7 @@ HERE="$(cd "$(dirname "$0")" && pwd)"
 ROOT="$(cd "$HERE/.." && pwd)"
 BUILD="$ROOT/build-macos"
 APP="$BUILD/Orbit.app"
-VERSION="2.0.0"
+VERSION="2.1.0"
 
 rm -rf "$BUILD"
 mkdir -p "$BUILD"

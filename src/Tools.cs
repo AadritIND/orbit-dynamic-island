@@ -151,11 +151,21 @@ internal partial class Island {
             var dot=Box(body,x+204+(on?17:0),y+7,14,14,on?"#10151B":White,8);
             dot.IsHitTestVisible=false;
         }
-        Switch("Hide idle pill",36,61,settings.AutoHide,v=>settings.AutoHide=v);
-        Switch("Use full top edge",36,95,settings.WideEdge,v=>settings.WideEdge=v);
-        Switch("Hide in fullscreen",36,129,settings.HideInFullscreen,v=>settings.HideInFullscreen=v);
-        Switch("Reduce motion",36,163,settings.QuietMotion,v=>settings.QuietMotion=v);
-        Switch("24-hour clock",36,197,settings.Clock24,v=>{settings.Clock24=v;MiniUpdate();});
+        Switch("Hide idle pill",36,58,settings.AutoHide,v=>settings.AutoHide=v);
+        Switch("Use full top edge",36,84,settings.WideEdge,v=>settings.WideEdge=v);
+        Switch("Hide in fullscreen",36,110,settings.HideInFullscreen,v=>settings.HideInFullscreen=v);
+        Switch("Reduce motion",36,136,settings.QuietMotion,v=>settings.QuietMotion=v);
+        Switch("24-hour clock",36,162,settings.Clock24,v=>{settings.Clock24=v;MiniUpdate();});
+        Label(body,"Open delay",36,196,13,White,true);
+        var waits=new[]{100,300,600,1000};
+        var captions=new[]{"0.1s","0.3s","0.6s","1.0s"};
+        for(int i=0;i<waits.Length;i++) {
+            int idx=i;
+            bool on=Math.Abs(settings.OpenDelay-waits[i])<40;
+            Btn(body,captions[i],"Wait "+captions[i]+" after you hover before Orbit opens",136+i*39,190,36,26,()=>{
+                settings.OpenDelay=waits[idx];Save();Navigate(5,false);
+            },on?Accent:Line,on?"#101319":White,11,false);
+        }
         Label(body,"Accent",323,62,13,Muted,true);
         for(int i=0;i<4;i++) {
             int idx=i;

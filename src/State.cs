@@ -10,6 +10,7 @@ public class Preferences {
     public bool HideInFullscreen=true;
     public string Display="";
     public int Minutes=25;
+    public int OpenDelay=100;
     public static readonly string DirectoryName=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"OrbitIsland");
     public static string PathFor(string name)=>Path.Combine(DirectoryName,name);
     public static Preferences Load() {
@@ -18,6 +19,7 @@ public class Preferences {
                 var p=(Preferences)new XmlSerializer(typeof(Preferences)).Deserialize(file);
                 p.Accent=Math.Max(0,Math.Min(3,p.Accent));
                 p.Minutes=Math.Max(1,Math.Min(120,p.Minutes));
+                p.OpenDelay=p.OpenDelay<=0?100:Math.Max(30,Math.Min(2000,p.OpenDelay));
                 return p;
             }
         } catch { return new Preferences(); }

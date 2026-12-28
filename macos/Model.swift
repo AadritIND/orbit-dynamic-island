@@ -5,6 +5,22 @@ struct Settings: Codable {
     var clock24: Bool = false
     var minutes: Int = 25
     var pinned: Bool = false
+    var hoverDelay: Double = 0.1
+
+    init() {}
+
+    enum CodingKeys: String, CodingKey {
+        case accent, clock24, minutes, pinned, hoverDelay
+    }
+
+    init(from decoder: Decoder) throws {
+        let values = try decoder.container(keyedBy: CodingKeys.self)
+        accent = try values.decodeIfPresent(Int.self, forKey: .accent) ?? 0
+        clock24 = try values.decodeIfPresent(Bool.self, forKey: .clock24) ?? false
+        minutes = try values.decodeIfPresent(Int.self, forKey: .minutes) ?? 25
+        pinned = try values.decodeIfPresent(Bool.self, forKey: .pinned) ?? false
+        hoverDelay = try values.decodeIfPresent(Double.self, forKey: .hoverDelay) ?? 0.1
+    }
 
     static let folder: URL = {
         let base = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first

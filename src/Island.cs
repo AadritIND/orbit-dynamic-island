@@ -226,7 +226,7 @@ internal partial class Island : Window {
             if(!over) { entered=0;blocked=false; }
             else if(!blocked) {
                 if(entered==0)entered=Now;
-                if(Now-entered>=(isFull?400:95)) OpenPanel();
+                if(Now-entered>=(isFull?Math.Max(400,settings.OpenDelay):settings.OpenDelay)) OpenPanel();
             }
         } else {
             if(Now>tipUntil && notice.Visibility==Visibility.Visible)notice.Visibility=Visibility.Collapsed;

@@ -608,12 +608,31 @@ final class RootView: NSView {
             swatch.layer?.borderColor = Palette.white.cgColor
         }
 
-        let clockTitle = label("CLOCK", 10, Palette.muted, .bold)
-        clockTitle.frame = NSRect(x: 0, y: 80, width: 200, height: 14)
+        let clockTitle = label("DROPDOWN DELAY", 10, Palette.muted, .bold)
+        clockTitle.frame = NSRect(x: 0, y: 78, width: 200, height: 14)
         host.addSubview(clockTitle)
 
+        let waits: [Double] = [0.1, 0.3, 0.6, 1.0]
+        for (index, value) in waits.enumerated() {
+            let active = abs(state.settings.hoverDelay - value) < 0.03
+            let caption = String(format: "%.1fs", value)
+            addButton(host, caption, frame: NSRect(x: CGFloat(index) * 70, y: 98, width: 62, height: 30),
+                      fg: active ? Palette.ink : Palette.white,
+                      bg: active ? accent : Palette.card,
+                      size: 11, radius: 9) { [weak self] in
+                guard let self else { return }
+                self.state.settings.hoverDelay = value
+                self.state.settings.save()
+                self.show(4)
+            }
+        }
+
+        let clockTitle2 = label("CLOCK", 10, Palette.muted, .bold)
+        clockTitle2.frame = NSRect(x: 300, y: 78, width: 200, height: 14)
+        host.addSubview(clockTitle2)
+
         addButton(host, state.settings.clock24 ? "24-hour clock: on" : "24-hour clock: off",
-                  frame: NSRect(x: 0, y: 100, width: 180, height: 32),
+                  frame: NSRect(x: 300, y: 98, width: 180, height: 30),
                   fg: Palette.white, bg: Palette.card, size: 12, radius: 10) { [weak self] in
             guard let self else { return }
             self.state.settings.clock24.toggle()
@@ -622,11 +641,11 @@ final class RootView: NSView {
         }
 
         let pinTitle = label("WINDOW", 10, Palette.muted, .bold)
-        pinTitle.frame = NSRect(x: 220, y: 80, width: 200, height: 14)
+        pinTitle.frame = NSRect(x: 300, y: 138, width: 200, height: 14)
         host.addSubview(pinTitle)
 
         addButton(host, state.pinned ? "Pinned above other windows" : "Collapse when idle",
-                  frame: NSRect(x: 220, y: 100, width: 240, height: 32),
+                  frame: NSRect(x: 300, y: 156, width: 240, height: 30),
                   fg: Palette.white, bg: Palette.card, size: 12, radius: 10) { [weak self] in
             self?.onPin?()
             self?.show(4)
@@ -634,16 +653,16 @@ final class RootView: NSView {
 
         let shortcuts = label("Ctrl + Alt + Space opens Orbit. Esc collapses it.\nTasks and settings stay in ~/Library/Application Support/Orbit.",
                               11, Palette.muted, .regular)
-        shortcuts.frame = NSRect(x: 0, y: 150, width: 470, height: 40)
+        shortcuts.frame = NSRect(x: 0, y: 208, width: 450, height: 36)
         shortcuts.maximumNumberOfLines = 2
         shortcuts.cell?.wraps = true
         host.addSubview(shortcuts)
 
-        let version = label("Orbit 2.0.0  ·  macOS 12 or newer  ·  Unsigned build", 11, Palette.dim, .regular)
-        version.frame = NSRect(x: 0, y: 204, width: 420, height: 16)
+        let version = label("Orbit 2.1.0  ·  macOS 12 or newer  ·  Unsigned build", 11, Palette.dim, .regular)
+        version.frame = NSRect(x: 0, y: 146, width: 260, height: 16)
         host.addSubview(version)
 
-        addButton(host, "Quit Orbit", frame: NSRect(x: 480, y: 196, width: 124, height: 32),
+        addButton(host, "Quit Orbit", frame: NSRect(x: 474, y: 204, width: 130, height: 32),
                   fg: Palette.white, bg: Palette.card, size: 12, radius: 10) { [weak self] in
             self?.onQuit?()
         }
@@ -841,7 +860,7 @@ final class IslandController: NSObject {
         if !expanded {
             if pillRect(for: screen).contains(mouse) || edgeRect(for: screen).contains(mouse) {
                 if hoverSince == nil { hoverSince = Date() }
-                if let since = hoverSince, Date().timeIntervalSince(since) > 0.09 {
+                if let since = hoverSince, Date().timeIntervalSince(since) > state.settings.hoverDelay {
                     open()
                 }
             } else {
