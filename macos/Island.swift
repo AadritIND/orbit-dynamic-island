@@ -894,7 +894,7 @@ final class IslandController: NSObject {
         InstallEventHandler(GetApplicationEventTarget(), hotKeyHandler, 1, &spec, pointer, nil)
         let identity = EventHotKeyID(signature: OSType(0x4F524254), id: 1)
         let modifiers = UInt32(controlKey) | UInt32(optionKey)
-        RegisterEventHotKey(UInt32(kVK_ANSI_Space), modifiers, identity, GetApplicationEventTarget(), 0, &hotKey)
+        RegisterEventHotKey(UInt32(49), modifiers, identity, GetApplicationEventTarget(), 0, &hotKey)
     }
 
     deinit {
