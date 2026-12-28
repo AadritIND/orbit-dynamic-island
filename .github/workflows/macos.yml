@@ -1,0 +1,27 @@
+name: macOS build
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Show toolchain
+        run: swiftc --version && xcodebuild -version
+
+      - name: Build app
+        run: bash macos/build.sh
+
+      - name: Upload app package
+        uses: actions/upload-artifact@v4
+        with:
+          name: Orbit-macOS
+          path: |
+            Orbit-2.0.0-macos.zip
+            Orbit-2.0.0-macos.sha256
