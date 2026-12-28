@@ -34,7 +34,7 @@ func label(_ text: String, _ size: CGFloat, _ color: NSColor, _ weight: NSFont.W
     field.drawsBackground = false
     field.isEditable = false
     field.isSelectable = false
-    field.lineBreakMode = .byTruncatingTail
+    field.cell?.lineBreakMode = .byTruncatingTail
     field.alignment = .left
     return field
 }
@@ -88,6 +88,10 @@ func addButton(_ host: NSView, _ title: String, frame: NSRect, fg: NSColor, bg: 
     button.layer?.cornerRadius = radius
     host.addSubview(button)
     return button
+}
+
+final class FlippedView: NSView {
+    override var isFlipped: Bool { true }
 }
 
 final class BgView: NSView {

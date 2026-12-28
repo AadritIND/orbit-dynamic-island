@@ -465,7 +465,7 @@ final class RootView: NSView {
         scroll.autohidesScrollers = true
         scroll.borderType = .noBorder
 
-        let list = NSView(frame: NSRect(x: 0, y: 0, width: 604, height: 0))
+        let list = FlippedView(frame: NSRect(x: 0, y: 0, width: 604, height: 0))
         list.wantsLayer = true
 
         let rows = state.tasks.items
@@ -534,7 +534,7 @@ final class RootView: NSView {
         let display = monoLabel(expression.isEmpty ? "0" : expression, 26, Palette.white, .regular)
         display.frame = NSRect(x: 0, y: 0, width: 604, height: 44)
         display.alignment = .right
-        display.lineBreakMode = .byTruncatingHead
+        display.cell?.lineBreakMode = .byTruncatingHead
         host.addSubview(display)
         displayField = display
 
