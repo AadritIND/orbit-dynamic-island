@@ -12,5 +12,6 @@
 .env.*
 /verification-error.txt
 /build-macos/
+/macbuild/
 /Orbit-*-macos.zip
 /Orbit-*-macos.sha256
