@@ -1,4 +1,4 @@
-# Orbit 2 for Windows
+# Orbit 2 for Windows and macOS
 
 Hover at the top of your screen to open a desktop dashboard with cursor-tracking eyes, media controls, a focus timer and a calendar linked to your tasks.
 
@@ -6,7 +6,7 @@ Hover at the top of your screen to open a desktop dashboard with cursor-tracking
 
 ![Orbit opening from the top edge, following the pointer and switching between tools](Orbit-2.gif)
 
-Orbit is a top-centre desktop island for x64 Windows 10 and 11 with .NET Framework 4.8. Quit any older copy from Settings or the tray first. Start **Orbit.exe** in the extracted package, or **bin\Orbit.exe** in the development folder. It runs without installation, administrator privileges or a sign-in. The local build is unsigned.
+Orbit is a top-centre desktop island for x64 Windows 10 and 11 with .NET Framework 4.8, and for macOS 12 or newer on Intel and Apple Silicon. Quit any older copy from Settings or the tray first. Start **Orbit.exe** in the extracted package, or **bin\Orbit.exe** in the development folder. It runs without installation, administrator privileges or a sign-in. The local build is unsigned.
 
 ## Getting started
 
@@ -34,6 +34,18 @@ The media card uses the current Windows system media session. Cover art, title, 
 - **File shelf** keeps temporary references. Drop files or folders onto the island or use Add files. Drag a row to another app to copy, use its path or Explorer buttons, or remove the shortcut. Clearing the shelf leaves the originals untouched. References expire on exit.
 - **Quick note** saves as plain text at %LOCALAPPDATA%\OrbitIsland\note.txt. Preferences live alongside it in settings.xml. Avoid storing sensitive information in the note. While typing, the panel stays open until focus changes or you close it.
 - **System** shows CPU and memory usage, system drive usage and uptime. Shortcuts open Task Manager, Calculator, sound settings and Bluetooth.
+
+## macOS build
+
+The Mac app lives in `macos` and is written in Swift with AppKit. It needs Xcode Command Line Tools, not a full Xcode project. From the project folder run:
+
+~~~bash
+bash macos/build.sh
+~~~
+
+The script compiles arm64 and x86_64, joins them into one universal binary, signs the app ad hoc, adds an icon and writes `Orbit-2.0.0-macos.zip` in the project folder. The same script runs in the `macOS build` GitHub Actions workflow on a macOS runner.
+
+The Mac version has the clock, the pointer-tracking eyes, the focus timer, tasks with a local store, a calculator and a now-playing card with a play/pause media key. Clipboard history, the file shelf and the system page are Windows only. Settings and tasks stay in `~/Library/Application Support/Orbit`. The app is unsigned, so right-click it and choose Open the first time.
 
 ## Build and checks
 

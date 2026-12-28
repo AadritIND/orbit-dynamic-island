@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Download Orbit 2 for Windows. Hover at the top of your desktop for music controls, a focus timer, tasks, notes and more.">
-  <title>Orbit — Dynamic Island for Windows</title>
+  <meta name="description" content="Download Orbit 2 for Windows and macOS. Hover at the top of your desktop for music controls, a focus timer, tasks, notes and more.">
+  <title>Orbit — Dynamic Island for Windows and macOS</title>
   <link rel="icon" href="orbit.svg">
   <link rel="preload" as="image" href="summer.png">
   <link rel="preload" as="font" href="manrope.woff2" type="font/woff2" crossorigin>
@@ -17,6 +17,7 @@
 <body>
 <svg width="0" height="0" class="defs" aria-hidden="true">
   <symbol id="win" viewBox="0 0 20 20"><path fill="currentColor" d="M0 0h9.3v9.3H0zm10.7 0H20v9.3h-9.3zM0 10.7h9.3V20H0zm10.7 0H20V20h-9.3z"/></symbol>
+  <symbol id="apple" viewBox="0 0 24 24"><path fill="currentColor" d="M16.7 12.8c0-2.6 2.1-3.8 2.2-3.9-1.2-1.7-3-1.9-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3 0 1.8-.8 3.4-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5.7-1 1.2-2.1 1.5-3.3-.1 0-3-1.2-3-3.6zM14.4 5.1c.7-.9 1.2-2.1 1-3.1-1 0-2.2.7-2.9 1.5-.7.8-1.2 2-1 3.1 1.1.1 2.2-.6 2.9-1.5z"/></symbol>
   <symbol id="spark" viewBox="0 0 52 64"><path fill="#ffdc52" stroke="#121319" stroke-width="3" stroke-linejoin="round" d="M26 2C22 23 19 27 2 32c17 4 20 8 24 30 4-22 7-26 24-30C33 28 30 23 26 2Z"/></symbol>
   <symbol id="play" viewBox="0 0 24 24"><path d="M6 4.8Q6 2 8.6 3.5l12 7.1q2.4 1.4 0 2.8l-12 7.1Q6 22 6 19.2Z" fill="currentColor"/></symbol>
 </svg>
@@ -66,12 +67,13 @@
       </div>
     </div>
     <h1>Meet <em>Orbit</em></h1>
-    <p class="lead">A Dynamic Island for Windows. Control music, manage tasks,<br class="wide"> and stay focused with a hover at the top of your screen.</p>
+    <p class="lead">A Dynamic Island for Windows and macOS. Control music, manage tasks,<br class="wide"> and stay focused with a hover at the top of your screen.</p>
     <div class="actions">
       <a class="primary" href="Orbit-v2.0.0-windows-x64.zip" download><svg aria-hidden="true"><use href="#win"/></svg>Download for Windows</a>
+      <a class="secondary" href="Orbit-2.0.0-macos.zip" download><svg aria-hidden="true"><use href="#apple"/></svg>Download for macOS</a>
       <button class="secondary show-tour"><svg aria-hidden="true"><use href="#play"/></svg>See it in action</button>
     </div>
-    <p class="meta">v2.0.0 <b>·</b> Windows 10 &amp; 11 <b>·</b> Free download</p>
+    <p class="meta">v2.0.0 <b>·</b> Windows 10 &amp; 11 <b>·</b> macOS 12+ <b>·</b> Free download</p>
   </div>
   <a class="scroll" href="#features" aria-label="Scroll to features"><span></span></a>
 </section>
@@ -155,7 +157,7 @@
       <div class="keys" aria-label="Control plus Alt plus Space"><kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>Space</kbd></div>
     </div>
     <ol>
-      <li class="reveal"><h3>Unzip Orbit</h3><p><a download href="Orbit-v2.0.0-windows-x64.zip">Download the ZIP</a>, extract it and open <strong>Orbit.exe</strong>. You won’t need an installer or an account.</p></li>
+      <li class="reveal"><h3>Unzip Orbit</h3><p><a download href="Orbit-v2.0.0-windows-x64.zip">Download the ZIP for Windows</a> or the <a download href="Orbit-2.0.0-macos.zip">ZIP for macOS</a>. On Windows, extract it and open <strong>Orbit.exe</strong>. On a Mac, open <strong>Orbit.app</strong>. You won’t need an installer or an account.</p></li>
       <li class="reveal"><h3>Hover at the top</h3><p>Move your pointer to the top centre of your screen. Orbit opens under your cursor and folds away when you leave.</p></li>
       <li class="reveal"><h3>Keep it open</h3><p>Click the pin or press <strong>Ctrl + Alt + Space</strong> to keep Orbit in view. Press <strong>Esc</strong> while it’s focused to tuck it away.</p></li>
     </ol>
@@ -177,9 +179,10 @@
   <div class="wrap questions">
     <h2 class="reveal">Good to <em>know</em></h2>
     <div class="reveal">
-      <details><summary>Will Orbit run on my PC?</summary><p>Orbit 2.0.0 runs on 64-bit Windows 10 and 11 with .NET Framework 4.8. The download is a portable ZIP (about 50 KB). Quit any previous version before opening the new one.</p></details>
+      <details><summary>Will Orbit run on my computer?</summary><p>Orbit 2.0.0 runs on 64-bit Windows 10 and 11 with .NET Framework 4.8, and on macOS 12 or newer for Intel and Apple Silicon. Each download is a portable ZIP. Quit any previous version before opening the new one.</p></details>
       <details><summary>Why might Windows show a warning?</summary><p>This build is unsigned, so Windows may show an unknown publisher warning. Only run software from a source you trust. You can compare the downloaded ZIP’s SHA-256 checksum with this release value.</p><code>42a1ab7ab5b8ba6236313a41f3cbe3bc4b239b23a3a203d678b42dacd3a19a66</code></details>
-      <details><summary>Where does Orbit keep my data?</summary><p>Notes, tasks and settings stay on your PC in <strong>%LOCALAPPDATA%\OrbitIsland</strong>. Clipboard history starts off. If you turn it on, Orbit keeps up to 20 text clips in memory until you quit.</p></details>
+      <details><summary>How do I open Orbit on a Mac?</summary><p>Unzip the download and move <strong>Orbit.app</strong> to Applications. The build is unsigned, so macOS may block it. Right-click the app, choose <strong>Open</strong> and confirm once. You can also allow it in System Settings under Privacy &amp; Security. The Mac version has the clock, the eyes, the focus timer, tasks and a calculator. Clipboard, files and system pages are Windows only.</p><code>__MAC_SHA__</code></details>
+      <details><summary>Where does Orbit keep my data?</summary><p>On Windows, notes, tasks and settings stay in <strong>%LOCALAPPDATA%\OrbitIsland</strong>. On a Mac they stay in <strong>~/Library/Application Support/Orbit</strong>. Clipboard history starts off. If you turn it on, Orbit keeps up to 20 text clips in memory until you quit.</p></details>
       <details><summary>Which music players work?</summary><p>Orbit uses the active Windows media session. Track details and seeking depend on your player and Windows permissions. If details are unavailable, Orbit can send standard media keys.</p></details>
       <details><summary>Can I change how Orbit looks?</summary><p>Open the gear menu to choose an accent colour, display and clock format. You can also reduce motion, hide the idle pill or make the entire top edge respond to your cursor.</p></details>
       <details><summary>How do I close or remove it?</summary><p>Choose Quit Orbit in Settings or the tray menu. To remove the app, delete the extracted folder. Your saved notes and tasks remain in the local data folder.</p></details>
@@ -191,7 +194,8 @@
   <div class="reveal">
     <h2>Get <em>Orbit</em></h2>
     <a class="primary" href="Orbit-v2.0.0-windows-x64.zip" download><svg aria-hidden="true"><use href="#win"/></svg>Download for Windows</a>
-    <p class="meta">Windows x64 <b>·</b> ZIP <b>·</b> 50 KB</p>
+    <a class="primary" href="Orbit-2.0.0-macos.zip" download><svg aria-hidden="true"><use href="#apple"/></svg>Download for macOS</a>
+    <p class="meta">Windows x64 <b>·</b> macOS universal <b>·</b> ZIP</p>
     <div class="footer-links">
       <a class="back" href="https://github.com/AadritIND/orbit-dynamic-island">View on GitHub</a>
       <a href="#top" class="back">Back to top</a>

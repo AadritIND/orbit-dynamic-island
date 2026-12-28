@@ -83,7 +83,7 @@ h1,h2,h3{line-height:1.05;font-weight:800;letter-spacing:-.075em}
 h1{font-size:clamp(6rem,min(11.15vw,17vh),12.4rem);letter-spacing:-.089em;animation:enter .95s .1s var(--ease) both}
 em{font-family:Fraunces,Georgia,serif;font-weight:610;font-style:italic;letter-spacing:-.085em;font-variation-settings:"opsz" 96,"SOFT" 25}
 .lead{font-size:clamp(1.06rem,1.42vw,1.42rem);letter-spacing:-.025em;line-height:1.55;margin:clamp(14px,2.5vh,29px) auto 0;font-weight:570;animation:enter .9s .2s var(--ease) both;text-wrap:balance}
-.actions{gap:14px;margin-top:clamp(23px,4.1vh,47px);animation:enter .9s .27s var(--ease) both}
+.actions{gap:14px;margin-top:clamp(23px,4.1vh,47px);flex-wrap:wrap;animation:enter .9s .27s var(--ease) both}
 .meta{margin-top:18px;letter-spacing:.005em;font-size:.9rem;font-weight:650;opacity:.78}
 .meta b{margin:0 7px}
 .center .meta{animation:enter .95s .37s var(--ease) backwards}
