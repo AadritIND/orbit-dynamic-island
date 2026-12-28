@@ -2,7 +2,7 @@
 
 Hover at the top of your screen to open a desktop dashboard with cursor-tracking eyes, media controls, a focus timer and a calendar linked to your tasks.
 
-**[Download the latest Windows x64 release](https://github.com/AadritIND/orbit-dynamic-island/releases/latest)** or use the [Orbit website](https://orbit-dynamic-island.vercel.app/), which downloads the ZIP directly.
+**[Download the latest release for Windows x64 or macOS](https://github.com/AadritIND/orbit-dynamic-island/releases/latest)** or use the [Orbit website](https://orbit-dynamic-island.vercel.app/), which downloads the ZIP directly.
 
 ![Orbit opening from the top edge, following the pointer and switching between tools](Orbit-2.gif)
 
