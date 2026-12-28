@@ -10,7 +10,9 @@
   <link rel="preload" as="font" href="manrope.woff2" type="font/woff2" crossorigin>
   <link rel="preload" as="font" href="fraunces.woff2" type="font/woff2" crossorigin>
   <link href="style.css" rel="stylesheet">
+  <link href="explore.css" rel="stylesheet">
   <script defer src="orbit.js"></script>
+  <script defer src="explore.js"></script>
 </head>
 <body>
 <svg width="0" height="0" class="defs" aria-hidden="true">
@@ -27,7 +29,11 @@
   </div>
   <header>
     <a class="brand" href="#top"><img src="orbit.svg" width="46" height="46" alt="">Orbit</a>
-    <nav id="nav" aria-label="Main"><a href="#features">Features</a><a href="#setup">How it works</a><a href="#faq">FAQ</a></nav>
+    <nav id="nav" aria-label="Main">
+      <a href="#features">Features</a><a href="#customize">Customise</a>
+      <a href="#focus">Focus</a><a href="#setup">How it works</a>
+      <a href="#shortcuts">Shortcuts</a><a href="#faq">FAQ</a>
+    </nav>
     <div class="tools">
       <button class="theme" aria-label="Night mode" aria-pressed="false" title="Switch sky">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round">
@@ -89,6 +95,60 @@
     </div>
   </div>
 </section>
+<section id="customize" aria-labelledby="personal-title">
+  <div class="wrap split">
+    <div class="reveal">
+      <h2 id="personal-title">Make it <em>yours</em></h2>
+      <p class="intro">Try the four accent colours and two clock formats here. On your desktop, open Orbit’s settings to apply your favourites.</p>
+      <div class="swatches" role="group" aria-label="Preview an accent colour">
+        <button aria-label="Tangerine" aria-pressed="true" style="--paint:#FF814C"></button>
+        <button aria-label="Mint" aria-pressed="false" style="--paint:#76E9DE"></button>
+        <button aria-label="Lavender" aria-pressed="false" style="--paint:#B2A2FF"></button>
+        <button aria-label="Lime" aria-pressed="false" style="--paint:#E5F276"></button>
+        <span class="colour-name" aria-live="polite">Tangerine</span>
+      </div>
+      <div class="segmented formats" role="group" aria-label="Clock format">
+        <button aria-pressed="true">12-hour</button>
+        <button aria-pressed="false">24-hour</button>
+      </div>
+    </div>
+    <div class="orbits" aria-hidden="true">
+      <div class="ellipse"><i></i></div><div class="ellipse"><i></i></div>
+      <svg class="starlet" viewBox="0 0 40 48"><path d="M20 0Q23 22 40 24Q23 26 20 48Q17 26 0 24Q17 22 20 0Z"/></svg>
+      <div class="sample">
+        <span class="eyes"><span class="eye"><i></i></span><span class="eye"><i></i></span></span>
+        <time id="sample-time"></time>
+        <span class="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="focus" aria-labelledby="timer-title">
+  <div class="wrap split">
+    <div class="dial" role="timer" aria-label="Focus time remaining">
+      <svg viewBox="0 0 320 320" aria-hidden="true">
+        <circle cx="160" cy="160" r="145" class="ticks"/>
+        <circle cx="160" cy="160" r="127" class="track"/>
+        <circle cx="160" cy="160" r="127" pathLength="1" class="progress-ring"/>
+      </svg>
+      <span id="remaining">25:00</span>
+      <span id="phase" role="status">Ready</span>
+    </div>
+    <div class="reveal">
+      <h2 id="timer-title">Time to <em>focus</em></h2>
+      <p class="intro">Pick one task and start a countdown in this tab. In the Windows app, the timer stays at the top of your screen while you work.</p>
+      <div class="segmented presets" role="group" aria-label="Focus duration">
+        <button data-minutes="1" aria-pressed="false">1 min</button>
+        <button data-minutes="5" aria-pressed="false">5 min</button>
+        <button data-minutes="25" aria-pressed="true">25 min</button>
+      </div>
+      <div class="timer-controls">
+        <button class="primary" id="start-timer">Start timer</button>
+        <button id="reset-timer" disabled>Reset</button>
+      </div>
+    </div>
+  </div>
+</section>
 <section id="setup">
   <div class="wrap setup">
     <div class="reveal"><h2>How it <em>works</em></h2>
@@ -99,6 +159,18 @@
       <li class="reveal"><h3>Hover at the top</h3><p>Move your pointer to the top centre of your screen. Orbit opens under your cursor and folds away when you leave.</p></li>
       <li class="reveal"><h3>Keep it open</h3><p>Click the pin or press <strong>Ctrl + Alt + Space</strong> to keep Orbit in view. Press <strong>Esc</strong> while it’s focused to tuck it away.</p></li>
     </ol>
+  </div>
+</section>
+<section id="shortcuts" aria-labelledby="shortcut-title">
+  <div class="wrap">
+    <h2 class="reveal" id="shortcut-title">Find your <em>shortcut</em></h2>
+    <p class="intro">When Orbit has focus, hold Ctrl and press a number to switch tools. Select a key below to see what it opens.</p>
+    <div class="key-deck reveal" role="group" aria-label="Explore Ctrl shortcuts"></div>
+    <div class="key-answer" aria-live="polite">
+      <span id="key-combo"></span>
+      <strong id="key-name"></strong>
+      <a href="#features" id="key-preview">Show preview</a>
+    </div>
   </div>
 </section>
 <section id="faq">
@@ -120,7 +192,10 @@
     <h2>Get <em>Orbit</em></h2>
     <a class="primary" href="Orbit-v2.0.0-windows-x64.zip" download><svg aria-hidden="true"><use href="#win"/></svg>Download for Windows</a>
     <p class="meta">Windows x64 <b>·</b> ZIP <b>·</b> 50 KB</p>
-    <a href="#top" class="back">Back to top</a>
+    <div class="footer-links">
+      <a class="back" href="https://github.com/AadritIND/orbit-dynamic-island">View on GitHub</a>
+      <a href="#top" class="back">Back to top</a>
+    </div>
   </div>
 </footer>
 <dialog aria-labelledby="tour-title">

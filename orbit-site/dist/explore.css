@@ -1,0 +1,130 @@
+/* The additional sections use the same display faces as the opening scene. */
+h1,h2 {letter-spacing:-.068em}
+em {letter-spacing:-.055em}
+nav {gap:clamp(18px,2vw,38px)}
+.footer-links,.timer-controls,.swatches,.segmented,.key-answer {display:flex;align-items:center}
+.footer-links {justify-content:center;gap:24px}
+.split {display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:5%}
+.split > * {min-width:0}
+.split h2 {font-size:clamp(3rem,6vw,6.6rem)}
+.intro {line-height:1.65;font-size:clamp(1.05rem,1.32vw,1.32rem);letter-spacing:-.023em;margin-top:24px;max-width:44ch;text-wrap:pretty}
+.segmented {border:1px solid var(--line);border-radius:60px;padding:5px;width:fit-content;gap:2px;margin-top:26px}
+.segmented button {border-radius:50px;font-weight:700;padding:0 20px;min-height:44px;transition:background .25s,color .25s}
+.segmented button:enabled:hover {background:var(--line)}
+.segmented button[aria-pressed=true],.segmented button[aria-pressed=true]:hover {background:var(--button);color:var(--text)}
+.segmented button:disabled {cursor:default}
+.segmented button:disabled[aria-pressed=false] {opacity:.5}
+#customize {
+  --accent:#ff814c;--line:#ffffff45;--button:var(--accent);--text:#0c0d16;
+  color:#fff;background:#10111d;position:relative;overflow:hidden;isolation:isolate
+}
+#customize:before {
+  content:"";position:absolute;inset:0;z-index:-1;
+  background:radial-gradient(ellipse 45% 70% at 76% 50%,var(--accent),transparent 88%);opacity:.31;
+  transition:opacity .4s
+}
+#customize em,.colour-name {color:var(--accent)}
+.swatches {gap:12px;flex-wrap:wrap;margin:34px 0 0 5px}
+.swatches button {
+  width:44px;height:44px;border-radius:50%;background:var(--paint);
+  transition:transform .32s var(--ease),box-shadow .25s
+}
+.swatches button:hover {transform:translateY(-5px)}
+.swatches button[aria-pressed=true] {box-shadow:0 0 0 3px #10111d,0 0 0 5px white}
+.colour-name {font-weight:700;padding-left:7px}
+.orbits {position:relative;display:grid;place-items:center;aspect-ratio:1.32;width:100%;isolation:isolate}
+.ellipse {position:absolute;width:112%;height:62%;border:1px solid color-mix(in srgb,var(--accent) 52%,transparent);border-radius:50%;transform:rotate(-23deg);z-index:-1}
+.ellipse:nth-child(2) {width:96%;height:74%;transform:rotate(24deg);border-color:#fff4}
+.ellipse i {position:absolute;left:50%;top:50%;width:11%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 32% 25%,white,var(--accent) 33%,#16162b 88%);box-shadow:0 0 40px #ffffff27;offset-path:ellipse(50% 50% at 50% 50%);offset-distance:41%;animation:revolve 24s linear infinite}
+.ellipse:nth-child(2) i {width:6%;animation-duration:16s;animation-direction:reverse;offset-distance:86%}
+.starlet {position:absolute;width:6%;left:26%;top:9%;fill:var(--accent);animation:shine 2.4s infinite}
+.sample {
+  --size:clamp(62px,6.7vw,94px);height:var(--size);width:min(91%,460px);
+  display:flex;align-items:center;justify-content:space-evenly;border-radius:100px;
+  background:linear-gradient(172deg,#303038,#09090d 66%);border:2px solid #ffffff4a;
+  box-shadow:0 20px 42px #0007,inset 0 2px 2px #fff2;animation:bob 5s infinite ease-in-out
+}
+.sample .eye {height:52%}
+.sample .eye i:after,.sample .wave i {background:var(--accent)}
+#sample-time {font-weight:700;font-size:clamp(1.26rem,2.35vw,2.15rem);font-variant-numeric:tabular-nums;letter-spacing:-.04em}
+@keyframes revolve {to{offset-distance:141%}}
+.ellipse:nth-child(2) i {animation-name:reverse-orbit}
+@keyframes reverse-orbit {to{offset-distance:186%}}
+
+/* Clock dial */
+#focus {background:linear-gradient(150deg,#fff7da,#ffcfaa);color:#211815;--line:#7d3d263d;--button:#211815;--text:white}
+.night #focus {background:linear-gradient(150deg,#20192a,#4a2928);color:#fff3dd;--line:#fff4;--button:#ffbb89;--text:#211815}
+.dial {display:grid;place-items:center;aspect-ratio:1;width:min(90%,430px);margin:auto;position:relative;border-radius:50%;background:radial-gradient(ellipse at 40% 20%,#ffffff34,transparent 76%)}
+.dial svg {position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);fill:none}
+.dial .ticks {stroke:currentColor;stroke-width:9;stroke-dasharray:1.75 13.434;opacity:.62}
+.track,.progress-ring {stroke-width:10}
+.track {stroke:var(--line)}
+.progress-ring {stroke:#ff6834;stroke-linecap:round;stroke-dasharray:1;transition:stroke-dashoffset .45s linear}
+#remaining {font-size:clamp(3rem,6.2vw,5.6rem);letter-spacing:-.07em;line-height:1;font-weight:800;font-variant-numeric:tabular-nums}
+#phase {position:absolute;top:65%;font-weight:700}
+.timer-controls {gap:12px;margin-top:22px}
+.timer-controls button {min-height:54px;font-weight:750}
+#start-timer {min-width:165px}
+#reset-timer {padding:0 20px}
+#reset-timer:disabled {opacity:.52;cursor:default}
+#reset-timer:enabled:hover {text-decoration:underline}
+
+/* Keyboard reference */
+#shortcuts {text-align:center;border-bottom:1px solid var(--line)}
+#shortcuts .intro {max-width:57ch;margin-inline:auto;text-wrap:balance}
+.key-deck {display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:10px;margin:54px auto 36px}
+.key-deck button {
+  border:1px solid white;border-radius:16px;background:linear-gradient(#fff,#ecf0fc);
+  box-shadow:0 6px #c2cbe0,0 8px #939fbf,0 14px 15px #10153523;
+  color:#141623;display:grid;place-items:center;gap:8px;padding:16px 2px;
+  font-weight:750;letter-spacing:-.03em;font-size:clamp(.875rem,1.2vw,1rem);
+  transition:transform .26s var(--ease),box-shadow .25s
+}
+.key-deck button span {font-size:1.65rem;font-weight:800}
+.key-deck button:hover {transform:translateY(-5px)}
+.key-deck button[aria-pressed=true] {transform:translateY(6px);background:#ffb68b;border-color:#ffcfae;box-shadow:0 2px #ce7142,0 4px 8px #31150630}
+.key-answer {justify-content:center;gap:20px;flex-wrap:wrap;font-size:1.16rem}
+#key-combo {font-weight:800;letter-spacing:-.04em}
+#key-name {color:var(--ink);font-weight:600}
+#key-preview {font-size:1rem;text-decoration:underline;text-underline-offset:4px;padding:10px 0;font-weight:750}
+@supports(animation-timeline:view()){
+  .orbits {animation:drift-in linear both;animation-timeline:view();animation-range:entry 0% cover 42%}
+  .dial .ticks {animation:wind-up linear both;animation-timeline:view();animation-range:entry 0% cover 70%;transform-origin:center}
+  @keyframes drift-in {from{transform:translateY(14%) rotate(-10deg) scale(.78)}}
+  @keyframes wind-up {from{transform:rotate(-90deg)}}
+}
+@media(max-width:1100px){
+  nav {gap:15px;font-size:.92rem}
+  .key-deck {grid-template-columns:repeat(3,minmax(0,1fr));max-width:560px;gap:18px 10px}
+  .key-deck button {padding:10px 4px;gap:2px}
+}
+@media(min-width:761px) and (max-width:960px){
+  header {width:95%}
+  nav {left:47%;gap:1.55vw;font-size:.875rem}
+  .tools {gap:4px}
+  .primary.small {padding-inline:14px}
+  .brand {font-size:1.6rem;gap:5px}
+  .brand img {width:36px}
+}
+@media(max-width:1000px){
+  .split {grid-template-columns:1fr;gap:40px;justify-items:center;text-align:center}
+  .swatches,.timer-controls {justify-content:center}
+  .segmented {margin-inline:auto}
+  .orbits {max-width:495px}
+  .sample {--size:clamp(60px,13vw,88px)}
+  #sample-time {font-size:clamp(1.1rem,4.6vw,1.85rem)}
+  #customize:before {background:radial-gradient(ellipse 80% 40% at 50% 75%,var(--accent),transparent 85%)}
+  .dial {width:min(80%,340px);grid-row:2}
+  #remaining {font-size:clamp(2.75rem,12vw,4.5rem)}
+}
+@media(max-width:760px){
+  nav {gap:0;font-size:1.05rem}
+  .split h2 {font-size:clamp(2.5rem,11vw,4rem)}
+  .key-answer {gap:8px 14px}
+  .intro {margin-top:18px}
+  .segmented button {padding-inline:14px}
+  .colour-name {width:100%;padding:6px 0 0}
+  .key-deck {margin-top:34px}
+  .sample {width:97%}
+  .sample .wave {gap:2px}
+}
