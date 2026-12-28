@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Download Orbit 2 for Windows. Hover at the top of your desktop for music controls, a focus timer, tasks, notes and more.">
+  <title>Orbit — Dynamic Island for Windows</title>
+  <link rel="icon" href="orbit.svg">
+  <link rel="preload" as="image" href="summer.png">
+  <link rel="preload" as="font" href="manrope.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" as="font" href="fraunces.woff2" type="font/woff2" crossorigin>
+  <link href="style.css" rel="stylesheet">
+  <script defer src="orbit.js"></script>
+</head>
+<body>
+<svg width="0" height="0" class="defs" aria-hidden="true">
+  <symbol id="win" viewBox="0 0 20 20"><path fill="currentColor" d="M0 0h9.3v9.3H0zm10.7 0H20v9.3h-9.3zM0 10.7h9.3V20H0zm10.7 0H20V20h-9.3z"/></symbol>
+  <symbol id="spark" viewBox="0 0 52 64"><path fill="#ffdc52" stroke="#121319" stroke-width="3" stroke-linejoin="round" d="M26 2C22 23 19 27 2 32c17 4 20 8 24 30 4-22 7-26 24-30C33 28 30 23 26 2Z"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="M6 4.8Q6 2 8.6 3.5l12 7.1q2.4 1.4 0 2.8l-12 7.1Q6 22 6 19.2Z" fill="currentColor"/></symbol>
+</svg>
+<main>
+<section class="hero" id="top">
+  <div class="scenery" aria-hidden="true"><div class="sky"></div><div class="dust"></div>
+    <svg class="birds" viewBox="0 0 122 65" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round">
+      <path d="M5 36q12-3 19 7 1-12 15-16"/><path d="M60 12q11 0 16 9 4-8 16-8"/><path d="M92 50q7-1 12 5 3-8 11-10"/>
+    </svg>
+  </div>
+  <header>
+    <a class="brand" href="#top"><img src="orbit.svg" width="46" height="46" alt="">Orbit</a>
+    <nav id="nav" aria-label="Main"><a href="#features">Features</a><a href="#setup">How it works</a><a href="#faq">FAQ</a></nav>
+    <div class="tools">
+      <button class="theme" aria-label="Night mode" aria-pressed="false" title="Switch sky">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round">
+         <path class="moon" d="M21 14A9.4 9.4 0 0 1 10 3a9.25 9.25 0 1 0 11 11Z"/>
+         <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M19 5l-1.5 1.5m-11 11L5 19"/></g>
+        </svg>
+      </button>
+      <a class="primary small" href="Orbit-v2.0.0-windows-x64.zip" download>Download</a>
+      <button class="menu" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
+    </div>
+  </header>
+  <div class="center">
+    <div class="mascot">
+      <div class="float">
+        <svg class="spark big" aria-hidden="true"><use href="#spark"/></svg>
+        <svg class="spark tiny" aria-hidden="true"><use href="#spark"/></svg>
+        <svg class="rays" viewBox="0 0 62 54" aria-hidden="true"><path fill="currentColor" d="M48 1q7-3 8 3l3 24q-2 4-5 0L45 6q-1-3 3-5ZM15 11q4-4 8 0l17 22q0 5-5 2L14 17q-2-3 1-6ZM2 41q0-5 6-4l23 10q4 4-1 5L5 46q-4-1-3-5Z"/></svg>
+        <button class="island" type="button" aria-pressed="false" aria-label="Try the compact clock">
+          <span class="eyes"><span class="eye"><i></i></span><span class="eye"><i></i></span></span>
+          <span class="live"><time></time><span class="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></span>
+        </button>
+        <div class="scribble" aria-hidden="true">
+          <svg viewBox="0 0 145 80" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M76 44Q52 78 6 49m9 16L5 48l19-1"/>
+            <g transform="rotate(9 95 25)">
+              <path d="M56 17C54 5 39 29 48 33q4 2 9-5M60 32Q71 1 65 14q-8 24 4 16M75 23q-6 17 3 7M77 17v.7M88 24c-2-6-11 5-7 9q3 2 9-4M98 12l-7 22m11-13-9 7 7 6m9-12-3 12q9-18 7-1 9-18 6-2 0 4 4 0m2-2q10-3 6-7c-4-1-11 14 1 11m10-20-5 14m-1 5v1"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+    <h1>Meet <em>Orbit</em></h1>
+    <p class="lead">A Dynamic Island for Windows. Control music, manage tasks,<br class="wide"> and stay focused with a hover at the top of your screen.</p>
+    <div class="actions">
+      <a class="primary" href="Orbit-v2.0.0-windows-x64.zip" download><svg aria-hidden="true"><use href="#win"/></svg>Download for Windows</a>
+      <button class="secondary show-tour"><svg aria-hidden="true"><use href="#play"/></svg>See it in action</button>
+    </div>
+    <p class="meta">v2.0.0 <b>·</b> Windows 10 &amp; 11 <b>·</b> Free download</p>
+  </div>
+  <a class="scroll" href="#features" aria-label="Scroll to features"><span></span></a>
+</section>
+<section class="features" id="features">
+  <div class="wrap">
+    <h2 class="reveal">Inside <em>Orbit</em></h2>
+    <div class="showcase">
+      <div class="viewer">
+        <div class="picture">
+          <img id="preview" src="home.png" width="1336" height="804" alt="Orbit dashboard with a clock, music controls and a focus timer">
+          <div class="hotspots"></div>
+        </div>
+      </div>
+      <div class="controls reveal">
+        <div class="choices" role="group" aria-label="Preview an Orbit tool"></div>
+        <div aria-live="polite" class="caption">
+          <h3>Dashboard</h3>
+          <p>Play or pause music, change the volume and check the time without switching windows.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="setup">
+  <div class="wrap setup">
+    <div class="reveal"><h2>How it <em>works</em></h2>
+      <div class="keys" aria-label="Control plus Alt plus Space"><kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>Space</kbd></div>
+    </div>
+    <ol>
+      <li class="reveal"><h3>Unzip Orbit</h3><p><a download href="Orbit-v2.0.0-windows-x64.zip">Download the ZIP</a>, extract it and open <strong>Orbit.exe</strong>. You won’t need an installer or an account.</p></li>
+      <li class="reveal"><h3>Hover at the top</h3><p>Move your pointer to the top centre of your screen. Orbit opens under your cursor and folds away when you leave.</p></li>
+      <li class="reveal"><h3>Keep it open</h3><p>Click the pin or press <strong>Ctrl + Alt + Space</strong> to keep Orbit in view. Press <strong>Esc</strong> while it’s focused to tuck it away.</p></li>
+    </ol>
+  </div>
+</section>
+<section id="faq">
+  <div class="wrap questions">
+    <h2 class="reveal">Good to <em>know</em></h2>
+    <div class="reveal">
+      <details><summary>Will Orbit run on my PC?</summary><p>Orbit 2.0.0 runs on 64-bit Windows 10 and 11 with .NET Framework 4.8. The download is a portable ZIP (about 50 KB). Quit any previous version before opening the new one.</p></details>
+      <details><summary>Why might Windows show a warning?</summary><p>This build is unsigned, so Windows may show an unknown publisher warning. Only run software from a source you trust. You can compare the downloaded ZIP’s SHA-256 checksum with this release value.</p><code>42a1ab7ab5b8ba6236313a41f3cbe3bc4b239b23a3a203d678b42dacd3a19a66</code></details>
+      <details><summary>Where does Orbit keep my data?</summary><p>Notes, tasks and settings stay on your PC in <strong>%LOCALAPPDATA%\OrbitIsland</strong>. Clipboard history starts off. If you turn it on, Orbit keeps up to 20 text clips in memory until you quit.</p></details>
+      <details><summary>Which music players work?</summary><p>Orbit uses the active Windows media session. Track details and seeking depend on your player and Windows permissions. If details are unavailable, Orbit can send standard media keys.</p></details>
+      <details><summary>Can I change how Orbit looks?</summary><p>Open the gear menu to choose an accent colour, display and clock format. You can also reduce motion, hide the idle pill or make the entire top edge respond to your cursor.</p></details>
+      <details><summary>How do I close or remove it?</summary><p>Choose Quit Orbit in Settings or the tray menu. To remove the app, delete the extracted folder. Your saved notes and tasks remain in the local data folder.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="reveal">
+    <h2>Get <em>Orbit</em></h2>
+    <a class="primary" href="Orbit-v2.0.0-windows-x64.zip" download><svg aria-hidden="true"><use href="#win"/></svg>Download for Windows</a>
+    <p class="meta">Windows x64 <b>·</b> ZIP <b>·</b> 50 KB</p>
+    <a href="#top" class="back">Back to top</a>
+  </div>
+</footer>
+<dialog aria-labelledby="tour-title">
+  <div class="dialog-head"><h3 id="tour-title">Orbit in action</h3><button class="close" aria-label="Close preview">×</button></div>
+  <img alt="Orbit opening, following the pointer and switching between desktop tools" id="tour">
+</dialog>
+<div role="status" id="status"></div>
+</body>
+</html>

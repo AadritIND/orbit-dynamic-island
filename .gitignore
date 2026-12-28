@@ -1,0 +1,13 @@
+/bin/
+/checks/
+/Orbit*.zip
+/Orbit-preview.gif
+/dist/
+/.vs/
+*.user
+*.suo
+*.pfx
+*.key
+.env
+.env.*
+/verification-error.txt
