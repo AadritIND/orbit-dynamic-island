@@ -23,5 +23,5 @@ jobs:
         with:
           name: Orbit-macOS
           path: |
-            Orbit-2.1.0-macos.zip
-            Orbit-2.1.0-macos.sha256
+            Orbit-*-macos.zip
+            Orbit-*-macos.sha256
