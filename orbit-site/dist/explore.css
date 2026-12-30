@@ -128,3 +128,59 @@ nav {gap:clamp(18px,2vw,38px)}
   .sample {width:97%}
   .sample .wave {gap:2px}
 }
+
+/* Lower sections: notes, chips, cards and a tidier closing scene */
+.note,.key-hint {margin-top:20px;font-size:clamp(.95rem,1.1vw,1.05rem);line-height:1.6;letter-spacing:-.015em;opacity:.78;max-width:47ch}
+#focus .note {margin-top:24px}
+.chips {display:flex;flex-wrap:wrap;gap:10px;margin:32px 0 0 5px}
+.chips span {display:flex;align-items:center;gap:9px;border:1px solid var(--line);border-radius:100px;padding:10px 17px;font-size:.93rem;font-weight:700;letter-spacing:-.02em;background:#ffffff12;transition:transform .3s var(--ease),background .3s}
+.chips span:hover {transform:translateY(-3px);background:#ffffff22}
+.chips span:before {content:"";width:7px;height:7px;border-radius:50%;background:var(--accent)}
+
+/* Steps as cards */
+.setup > .reveal:first-child {position:sticky;top:64px;align-self:start}
+#setup ol {display:grid;gap:18px}
+#setup li {margin:0;padding:26px 28px 26px 92px;border:1px solid var(--line);border-radius:26px;background:color-mix(in srgb,var(--paper) 70%,transparent);transition:transform .35s var(--ease),background .35s,border-color .35s}
+#setup li+li {margin-top:0;padding-top:26px;border-top:1px solid var(--line)}
+#setup li:hover {transform:translateY(-4px);background:var(--paper);border-color:#db490080}
+#setup li:before {left:28px;top:26px;width:44px;height:44px;font-size:1.25rem;box-shadow:0 8px 18px -10px #16233d80}
+#setup h3 {font-size:clamp(1.2rem,1.7vw,1.5rem);letter-spacing:-.035em;font-weight:800}
+#setup li p {margin-top:10px}
+#setup li a:hover {text-decoration-thickness:2px}
+
+/* Shortcut answer card */
+#shortcuts .key-answer {display:grid;justify-items:center;gap:12px;max-width:680px;margin:0 auto;padding:28px 30px 18px;border:1px solid var(--line);border-radius:28px;background:var(--soft);box-shadow:0 22px 46px -34px #16233d99}
+.key-top {display:flex;align-items:baseline;justify-content:center;gap:8px 18px;flex-wrap:wrap}
+#key-name {font-size:1.24rem;letter-spacing:-.035em}
+#key-desc {margin:0;font-size:clamp(1rem,1.2vw,1.14rem);line-height:1.6;letter-spacing:-.015em;opacity:.82;max-width:48ch;text-wrap:balance}
+.key-answer #key-preview {padding:4px 2px;color:var(--ink)}
+
+/* Help card inside the FAQ */
+.questions > .reveal:first-child {position:sticky;top:70px;align-self:start}
+.help-card {margin-top:46px;padding:28px;border:1px solid var(--line);border-radius:26px;background:var(--soft);max-width:410px}
+.help-card strong {display:block;font-size:1.35rem;letter-spacing:-.04em;font-weight:800}
+.help-card p {margin-top:10px;font-size:1rem;line-height:1.6;letter-spacing:-.015em;opacity:.82}
+.help-links {display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.help-links a {border:1px solid var(--line);border-radius:100px;padding:11px 18px;font-size:.95rem;font-weight:750;letter-spacing:-.02em;background:var(--paper);transition:transform .3s var(--ease),box-shadow .3s}
+.help-links a:hover {transform:translateY(-3px);box-shadow:0 10px 20px -14px #16233d80}
+
+/* Closing scene */
+footer {border-radius:clamp(28px,4vw,60px) clamp(28px,4vw,60px) 0 0}
+.footer-actions {display:flex;justify-content:center;flex-wrap:wrap;gap:14px;margin-top:34px}
+footer .footer-actions .primary {margin:0;width:auto}
+footer .meta {margin-top:22px}
+.footer-links {margin-top:14px}
+.footer-links .back {margin-top:0}
+
+@media(max-width:1000px){
+  .setup > .reveal:first-child,.questions > .reveal:first-child {position:static}
+  .help-card {max-width:none;margin-top:32px}
+  .note,.key-hint {max-width:none;margin-inline:auto;text-align:center}
+  .chips {justify-content:center;margin-left:0}
+  #setup li {padding:22px 22px 22px 80px}
+  #setup li:before {left:22px;top:22px;width:40px;height:40px;font-size:1.1rem}
+}
+@media(max-width:760px){
+  #shortcuts .key-answer {padding:22px 20px 14px;border-radius:24px}
+  .footer-actions {gap:10px}
+}

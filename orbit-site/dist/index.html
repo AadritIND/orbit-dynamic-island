@@ -113,6 +113,9 @@
         <button aria-pressed="true">12-hour</button>
         <button aria-pressed="false">24-hour</button>
       </div>
+      <div class="chips" aria-label="More settings in the app">
+        <span>Drop-down delay</span><span>Pin on top</span><span>Pick a monitor</span><span>Reduce motion</span>
+      </div>
     </div>
     <div class="orbits" aria-hidden="true">
       <div class="ellipse"><i></i></div><div class="ellipse"><i></i></div>
@@ -148,6 +151,7 @@
         <button class="primary" id="start-timer">Start timer</button>
         <button id="reset-timer" disabled>Reset</button>
       </div>
+      <p class="note">The countdown keeps running while this tab stays open. In the app it stays visible at the top of your screen, even when Orbit folds away.</p>
     </div>
   </div>
 </section>
@@ -155,6 +159,7 @@
   <div class="wrap setup">
     <div class="reveal"><h2>How it <em>works</em></h2>
       <div class="keys" aria-label="Control plus Alt plus Space"><kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>Space</kbd></div>
+      <p class="key-hint">Press these keys in any app to open Orbit. A hover at the top edge does the same.</p>
     </div>
     <ol>
       <li class="reveal"><h3>Unzip Orbit</h3><p><a download href="Orbit-v2.2.0-windows-x64.zip">Download the ZIP for Windows</a> or the <a download href="Orbit-2.2.0-macos.zip">ZIP for macOS</a>. On Windows, extract it and open <strong>Orbit.exe</strong>. On a Mac, open <strong>Orbit.app</strong>. You won’t need an installer or an account.</p></li>
@@ -169,15 +174,28 @@
     <p class="intro">When Orbit has focus, hold Ctrl and press a number to switch tools. Select a key below to see what it opens.</p>
     <div class="key-deck reveal" role="group" aria-label="Explore Ctrl shortcuts"></div>
     <div class="key-answer" aria-live="polite">
-      <span id="key-combo"></span>
-      <strong id="key-name"></strong>
+      <div class="key-top">
+        <span id="key-combo"></span>
+        <strong id="key-name"></strong>
+      </div>
+      <p id="key-desc"></p>
       <a href="#features" id="key-preview">Show preview</a>
     </div>
   </div>
 </section>
 <section id="faq">
   <div class="wrap questions">
-    <h2 class="reveal">Good to <em>know</em></h2>
+    <div class="reveal">
+      <h2>Good to <em>know</em></h2>
+      <div class="help-card">
+        <strong>Still stuck?</strong>
+        <p>Ask a question or report a bug on GitHub. The releases page holds the same files and checksums as this page.</p>
+        <div class="help-links">
+          <a href="https://github.com/AadritIND/orbit-dynamic-island/issues">Ask on GitHub</a>
+          <a href="https://github.com/AadritIND/orbit-dynamic-island/releases">All releases</a>
+        </div>
+      </div>
+    </div>
     <div class="reveal">
       <details><summary>Will Orbit run on my computer?</summary><p>Orbit 2.2.0 runs on 64-bit Windows 10 and 11 with .NET Framework 4.8, and on macOS 12 or newer for Intel and Apple Silicon. Each download is a portable ZIP. Quit any previous version before opening the new one.</p></details>
       <details><summary>Why might Windows show a warning?</summary><p>This build is unsigned, so Windows may show an unknown publisher warning. Only run software from a source you trust. You can compare the downloaded ZIP’s SHA-256 checksum with this release value.</p><code>fc5776ac2e29ea5fa8520da75312c372bce99f7fbe04224a9f693afa189c6b7e</code></details>
@@ -195,9 +213,11 @@
 <footer>
   <div class="reveal">
     <h2>Get <em>Orbit</em></h2>
-    <a class="primary" href="Orbit-v2.2.0-windows-x64.zip" download><svg aria-hidden="true"><use href="#win"/></svg>Download for Windows</a>
-    <a class="primary" href="Orbit-2.2.0-macos.zip" download><svg aria-hidden="true"><use href="#apple"/></svg>Download for macOS</a>
-    <p class="meta">Windows x64 <b>·</b> macOS universal <b>·</b> ZIP</p>
+    <div class="footer-actions">
+      <a class="primary" href="Orbit-v2.2.0-windows-x64.zip" download><svg aria-hidden="true"><use href="#win"/></svg>Download for Windows</a>
+      <a class="primary" href="Orbit-2.2.0-macos.zip" download><svg aria-hidden="true"><use href="#apple"/></svg>Download for macOS</a>
+    </div>
+    <p class="meta">v2.2.0 <b>·</b> Windows x64 <b>·</b> macOS universal <b>·</b> ZIP</p>
     <div class="footer-links">
       <a class="back" href="https://github.com/AadritIND/orbit-dynamic-island">View on GitHub</a>
       <a href="#top" class="back">Back to top</a>

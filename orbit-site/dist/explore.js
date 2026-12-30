@@ -99,6 +99,7 @@
     select(deck.children, deck.children[index]);
     $('#key-combo').textContent = 'Ctrl + ' + (index + 1);
     $('#key-name').textContent = pages[index][2];
+    $('#key-desc').textContent = pages[index][3];
   }
   pages.slice(0, 9).forEach(([name], index) => {
     const key = document.createElement('button');
