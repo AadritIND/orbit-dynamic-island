@@ -30,7 +30,7 @@ $g.Dispose()
 $img.Dispose()
 $p.Dispose()
 $memory.Dispose()
-$refs = @("WPF\PresentationFramework","WPF\PresentationCore","WPF\WindowsBase","WPF\UIAutomationTypes","System.Runtime","System.Runtime.InteropServices.WindowsRuntime","System.Runtime.WindowsRuntime","System.Xaml","System.Windows.Forms","System.Drawing","System.Xml","System.Core","System")
+$refs = @("WPF\PresentationFramework","WPF\PresentationCore","WPF\WindowsBase","WPF\UIAutomationTypes","System.Runtime","System.Runtime.InteropServices.WindowsRuntime","System.Runtime.WindowsRuntime","System.Xaml","System.Windows.Forms","System.Drawing","System.Xml","System.Core","System.IO.Compression","System.IO.Compression.FileSystem","System")
 $arguments = $refs | ForEach-Object { "/r:$framework\$_.dll" }
 & $compiler /nologo /target:winexe /langversion:latest /optimize+ /platform:x64 /codepage:65001 /win32icon:bin\Orbit.ico /win32manifest:app.manifest /out:bin\Orbit.exe $arguments "/r:$($metadata.FullName)" src\*.cs
 if ($LASTEXITCODE) { throw "Compilation failed" }

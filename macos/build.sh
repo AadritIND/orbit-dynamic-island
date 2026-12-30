@@ -5,7 +5,7 @@ HERE="$(cd "$(dirname "$0")" && pwd)"
 ROOT="$(cd "$HERE/.." && pwd)"
 BUILD="$ROOT/build-macos"
 APP="$BUILD/Orbit.app"
-VERSION="2.1.0"
+VERSION="2.2.0"
 
 rm -rf "$BUILD"
 mkdir -p "$BUILD"
@@ -16,7 +16,7 @@ build_arch() {
     local arch="$1"
     xcrun swiftc -O -sdk "$SDK" -target "$arch-apple-macos12.0" \
         -o "$BUILD/Orbit-$arch" \
-        "$HERE/main.swift" "$HERE/Model.swift" "$HERE/Views.swift" "$HERE/Island.swift" \
+        "$HERE/main.swift" "$HERE/Model.swift" "$HERE/Views.swift" "$HERE/Island.swift" "$HERE/Updater.swift" \
         -framework AppKit -framework MediaPlayer -framework Carbon
 }
 

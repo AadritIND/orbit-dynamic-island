@@ -140,6 +140,8 @@ internal partial class Island {
     }
     void Settings() {
         Label(body,"Settings",24,6,20,White,true);
+        Label(body,"v"+Version,118,8,12,Muted);
+        Btn(body,"Check for updates","Check for updates",340,4,128,34,async ()=>{ await CheckForUpdates(true); },Card,White,13,false);
         Btn(body,"Quit Orbit","Quit Orbit",475,4,101,34,Close,Card,"#FFB2B4",13,false);
         Box(body,17,48,278,193,Card,12,Line);
         Box(body,305,48,282,193,Card,12,Line);

@@ -91,6 +91,9 @@ internal partial class Island : Window {
             Position();
             if(testing) { await Verify();return; }
             Tray();
+            var auto=new DispatcherTimer { Interval=TimeSpan.FromSeconds(8) };
+            auto.Tick+=async (a,b)=>{ auto.Stop();await AutoUpdateCheck(); };
+            auto.Start();
             Desktop.Cpu();
             poll.Interval=TimeSpan.FromMilliseconds(16);poll.Tick+=(a,b)=>Poll();poll.Start();
             second.Interval=TimeSpan.FromSeconds(1);second.Tick+=async (a,b)=>await Refresh();second.Start();
@@ -159,6 +162,7 @@ internal partial class Island : Window {
         var menu=new Forms.ContextMenuStrip();
         menu.Items.Add("Open Orbit"+(registered?"   Ctrl+Alt+Space":""),null,(s,e)=>{OpenPanel(true);Activate();});
         menu.Items.Add("Settings",null,(s,e)=>{OpenPanel(true);Navigate(5);});
+        menu.Items.Add("Check for updates…",null,(s,e)=>{OpenPanel(true);Navigate(5);var _=CheckForUpdates(true);});
         menu.Items.Add(new Forms.ToolStripSeparator());
         menu.Items.Add("Quit Orbit",null,(s,e)=>Close());
         tray=new Forms.NotifyIcon { Text="Orbit  •  Hover at the top centre",Visible=true,

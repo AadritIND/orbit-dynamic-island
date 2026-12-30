@@ -42,6 +42,7 @@ final class RootView: NSView {
     private var expression = ""
     private var displayField: NSTextField?
     private var taskField: NSTextField?
+    private var updateStatus: NSTextField?
 
     var progress: CGFloat = 0 {
         didSet { needsLayout = true }
@@ -515,6 +516,13 @@ final class RootView: NSView {
         host.addSubview(scroll)
     }
 
+    func checkForUpdates() {
+        updateStatus?.stringValue = "Checking for updates…"
+        Updater.shared.check(silent: false) { [weak self] message in
+            self?.updateStatus?.stringValue = message
+        }
+    }
+
     @objc private func submitTask() {
         guard let field = taskField else { return }
         guard state.tasks.add(field.stringValue) != nil else { return }
@@ -632,7 +640,7 @@ final class RootView: NSView {
         host.addSubview(clockTitle2)
 
         addButton(host, state.settings.clock24 ? "24-hour clock: on" : "24-hour clock: off",
-                  frame: NSRect(x: 300, y: 98, width: 180, height: 30),
+                  frame: NSRect(x: 300, y: 98, width: 144, height: 30),
                   fg: Palette.white, bg: Palette.card, size: 12, radius: 10) { [weak self] in
             guard let self else { return }
             self.state.settings.clock24.toggle()
@@ -640,15 +648,25 @@ final class RootView: NSView {
             self.show(4)
         }
 
-        let pinTitle = label("WINDOW", 10, Palette.muted, .bold)
-        pinTitle.frame = NSRect(x: 300, y: 138, width: 200, height: 14)
-        host.addSubview(pinTitle)
-
-        addButton(host, state.pinned ? "Pinned above other windows" : "Collapse when idle",
-                  frame: NSRect(x: 300, y: 156, width: 240, height: 30),
+        addButton(host, state.pinned ? "Pinned open" : "Auto-collapse",
+                  frame: NSRect(x: 450, y: 98, width: 150, height: 30),
                   fg: Palette.white, bg: Palette.card, size: 12, radius: 10) { [weak self] in
             self?.onPin?()
             self?.show(4)
+        }
+
+        let version = label("Orbit \(Updater.version)  ·  macOS 12 or newer  ·  Unsigned build", 11, Palette.dim, .regular)
+        version.frame = NSRect(x: 0, y: 136, width: 360, height: 16)
+        host.addSubview(version)
+
+        let status = label("", 11, Palette.muted, .regular)
+        status.frame = NSRect(x: 186, y: 162, width: 380, height: 18)
+        host.addSubview(status)
+        updateStatus = status
+
+        addButton(host, "Check for updates", frame: NSRect(x: 0, y: 154, width: 176, height: 32),
+                  fg: Palette.white, bg: Palette.card, size: 12, radius: 10) { [weak self] in
+            self?.checkForUpdates()
         }
 
         let shortcuts = label("Ctrl + Alt + Space opens Orbit. Esc collapses it.\nTasks and settings stay in ~/Library/Application Support/Orbit.",
@@ -657,10 +675,6 @@ final class RootView: NSView {
         shortcuts.maximumNumberOfLines = 2
         shortcuts.cell?.wraps = true
         host.addSubview(shortcuts)
-
-        let version = label("Orbit 2.1.0  ·  macOS 12 or newer  ·  Unsigned build", 11, Palette.dim, .regular)
-        version.frame = NSRect(x: 0, y: 146, width: 260, height: 16)
-        host.addSubview(version)
 
         addButton(host, "Quit Orbit", frame: NSRect(x: 474, y: 204, width: 130, height: 32),
                   fg: Palette.white, bg: Palette.card, size: 12, radius: 10) { [weak self] in

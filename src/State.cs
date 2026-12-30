@@ -11,6 +11,7 @@ public class Preferences {
     public string Display="";
     public int Minutes=25;
     public int OpenDelay=100;
+    public string UpdateNotice="";
     public static readonly string DirectoryName=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"OrbitIsland");
     public static string PathFor(string name)=>Path.Combine(DirectoryName,name);
     public static Preferences Load() {
